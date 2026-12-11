@@ -21,6 +21,26 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
+    /**
+     * Handler global de fallback de imagem definido antes do <body>
+     * para evitar ReferenceError caso a imagem falhe antes do script final carregar.
+     */
+    function handleImageFallback(imgElement, expectedFilename) {
+      if (!imgElement || imgElement.dataset.fallbackApplied === 'true') return;
+      imgElement.dataset.fallbackApplied = 'true';
+      const fallbackUrl = imgElement.dataset.fallback;
+      if (fallbackUrl && imgElement.src !== fallbackUrl) {
+        imgElement.src = fallbackUrl;
+      }
+      const badge = imgElement.parentElement?.querySelector('.root-file-hint');
+      if (badge) {
+        badge.textContent = `Arquivo raiz: ${expectedFilename}`;
+        badge.classList.remove('hidden');
+      }
+    }
+  </script>
+
+  <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -210,11 +230,11 @@
         </span>
 
         <!-- Botão Instagram Direct -->
-        <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
+        <a href="https://wa.me/5547997784606?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20site%20da%20Essencial%20M%C3%B3veis%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"
            class="btn-shimmer inline-flex items-center gap-2 bg-gold-metallic text-obsidian-950 font-bold text-xs sm:text-sm px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full shadow-gold-soft hover:scale-[1.02] active:scale-95 transition-all">
-          <i data-lucide="instagram" class="w-4 h-4 stroke-[2.2]"></i>
-          <span class="hidden sm:inline">Solicitar Orçamento</span>
-          <span class="sm:hidden">Direct</span>
+          <i data-lucide="message-circle" class="w-4 h-4 stroke-[2.2]"></i>
+          <span class="hidden sm:inline">WhatsApp • (47) 99778-4606</span>
+          <span class="sm:hidden">WhatsApp</span>
         </a>
       </div>
     </div>
@@ -317,17 +337,17 @@
 
           <!-- Botões de Alta Conversão -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 mb-8">
-            <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
+            <a href="https://wa.me/5547997784606?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20site%20da%20Essencial%20M%C3%B3veis%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"
                class="btn-shimmer bg-gold-metallic text-obsidian-950 font-bold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-gold-glow flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-[0.98] transition-all">
-              <i data-lucide="instagram" class="w-5 h-5 stroke-[2.2]"></i>
-              <span>Pedir Orçamento no Instagram</span>
+              <i data-lucide="message-circle" class="w-5 h-5 stroke-[2.2]"></i>
+              <span>Falar com Eduardo no WhatsApp</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </a>
 
-            <a href="#portfolio"
+            <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
                class="bg-obsidian-800/90 hover:bg-obsidian-700 text-white border border-gold-subtle font-semibold text-sm sm:text-base px-7 py-4 rounded-2xl flex items-center justify-center gap-2 transition-all">
-              <i data-lucide="sparkles" class="w-4 h-4 text-gold-primary"></i>
-              <span>Ver Projetos Entregues</span>
+              <i data-lucide="instagram" class="w-4 h-4 text-gold-primary"></i>
+              <span>@essencial_moveis_</span>
             </a>
           </div>
 
@@ -348,40 +368,22 @@
           </div>
         </div>
 
-        <!-- Coluna Visual: Vitrine Interativa Destaque (Usa cozinha.jpg / painel1.jpg da raiz) -->
-        <div class="lg:col-span-5">
-          <div class="relative rounded-3xl overflow-hidden border border-gold-subtle bg-obsidian-850 shadow-2xl group">
-            <!-- Imagem Hero principal puxando da pasta raiz com fallback elegante -->
-            <div class="aspect-[4/4.3] sm:aspect-[16/11] lg:aspect-[4/4.6] relative overflow-hidden">
-              <img src="cozinha.jpg"
-                   data-fallback="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
-                   onerror="handleImageFallback(this, 'cozinha.jpg')"
-                   alt="Cozinha Planejada Essencial Móveis Sob Medida"
-                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/30 to-transparent"></div>
-
-              <!-- Tag Superior Instagram -->
-              <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
-                 class="absolute top-4 left-4 glass-dark border border-gold-subtle px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-medium text-white hover:border-gold-primary transition-colors">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>@essencial_moveis_</span>
-              </a>
-
-              <!-- Card Flutuante Inferior estilo App -->
-              <div class="absolute bottom-4 inset-x-4 glass-dark border border-gold-subtle rounded-2xl p-4">
-                <div class="flex items-center justify-between gap-3">
-                  <div>
-                    <p class="text-[11px] uppercase tracking-widest text-gold-champagne font-semibold">Showroom & Fábrica</p>
-                    <p class="text-sm sm:text-base font-bold text-white mt-0.5">Rua José Pereira Liberato, 3149</p>
-                    <p class="text-xs text-stone-400">São Judas • Itajaí - SC</p>
-                  </div>
-                  <a href="#localizacao" class="w-11 h-11 rounded-xl bg-gold-metallic text-obsidian-950 flex items-center justify-center shrink-0 hover:scale-105 transition-transform" aria-label="Ver no mapa">
-                    <i data-lucide="map-pin" class="w-5 h-5 stroke-[2.2]"></i>
-                  </a>
-                </div>
-              </div>
+        <!-- Coluna Visual: Vitrine Interativa Destaque (Exibe img.jpg 100% inteira 1:1 sem cortes e abre o WhatsApp ao clicar) -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <a href="https://wa.me/5547997784606?text=Ol%C3%A1%2C%20Eduardo!%20Vi%20o%20site%20da%20Essencial%20M%C3%B3veis%20e%20gostaria%20de%20um%20or%C3%A7amento."
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Fale com Eduardo pelo WhatsApp (47) 99778-4606"
+             class="block w-full max-w-[520px] relative rounded-3xl overflow-hidden border border-gold-subtle bg-obsidian-950 shadow-2xl hover:border-gold-primary/70 hover:shadow-gold-glow transition-all duration-300 group">
+            <!-- Proporção quadrada 1:1 com object-contain para exibir 100% da arte sem nenhum corte -->
+            <div class="aspect-square w-full relative bg-obsidian-950 overflow-hidden">
+              <img src="img.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
+                   onerror="handleImageFallback(this, 'img.jpg')"
+                   alt="Essencial Móveis Sob Medida - Fale com Eduardo (47) 99778-4606"
+                   class="w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-500" />
             </div>
-          </div>
+          </a>
         </div>
 
       </div>
@@ -530,13 +532,13 @@
           <div class="lg:col-span-5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-primary/15 text-gold-champagne text-xs font-semibold mb-3">
               <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
-              Atendimento Rápido
+              Atendimento Direto com Eduardo
             </span>
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug mb-3">
               Monte seu pedido de <span class="text-gold-gradient">orçamento</span> em 30 segundos
             </h2>
             <p class="text-stone-400 text-sm leading-relaxed mb-5">
-              Selecione os ambientes que deseja mobiliar. Nós geramos a descrição pronta, copiamos automaticamente e abrimos o Direct do nosso Instagram para você!
+              Selecione os ambientes que deseja mobiliar. Nós geramos a mensagem pronta e abrimos direto o WhatsApp do Eduardo <strong class="text-gold-champagne">(47) 99778-4606</strong>!
             </p>
             <div class="p-4 rounded-2xl bg-obsidian-900/90 border border-white/5 text-xs text-stone-300 space-y-2">
               <p class="flex items-center gap-2">
@@ -611,8 +613,8 @@
 
               <button type="submit"
                       class="btn-shimmer w-full bg-gold-metallic text-obsidian-950 font-bold text-sm sm:text-base py-4 px-6 rounded-2xl shadow-gold-glow flex items-center justify-center gap-2.5 hover:scale-[1.01] active:scale-[0.99] transition-all">
-                <i data-lucide="instagram" class="w-5 h-5 stroke-[2.2]"></i>
-                <span>Copiar Resumo e Ir para o Instagram</span>
+                <i data-lucide="message-circle" class="w-5 h-5 stroke-[2.2]"></i>
+                <span>Enviar Orçamento no WhatsApp (47) 99778-4606</span>
               </button>
             </form>
           </div>
@@ -667,10 +669,10 @@
           </div>
 
           <div class="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3">
-            <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
+            <a href="https://wa.me/5547997784606?text=Ol%C3%A1%2C%20Eduardo!%20Gostaria%20de%20agendar%20uma%20visita%20na%20Essencial%20M%C3%B3veis%20em%20Itaja%C3%AD." target="_blank" rel="noopener noreferrer"
                class="flex-1 bg-gold-metallic text-obsidian-950 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:opacity-95 transition-opacity">
-              <i data-lucide="instagram" class="w-4 h-4"></i>
-              <span>Agendar Horário</span>
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Agendar no WhatsApp</span>
             </a>
             <button onclick="copyAddress()"
                     class="flex-1 bg-obsidian-900 hover:bg-obsidian-700 text-white border border-gold-subtle font-semibold text-xs sm:text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
@@ -717,7 +719,12 @@
         <p class="text-xs text-stone-300 font-medium">
           Melhor em móveis para você 🤝 • Há 12 anos realizando sonhos 🤝
         </p>
-        <div class="flex items-center justify-center md:justify-end gap-4 text-xs text-stone-400">
+        <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4 text-xs text-stone-400">
+          <a href="https://wa.me/5547997784606" target="_blank" rel="noopener noreferrer" class="text-gold-champagne hover:underline flex items-center gap-1.5">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+            Eduardo: (47) 99778-4606
+          </a>
+          <span>•</span>
           <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer" class="text-gold-champagne hover:underline flex items-center gap-1.5">
             <i data-lucide="instagram" class="w-4 h-4"></i>
             @essencial_moveis_
@@ -745,13 +752,13 @@
         <span class="text-[10px] font-medium">Projetos</span>
       </button>
 
-      <!-- Botão Central Destacado Estilo App -->
-      <button onclick="scrollToSection('orcamento')" class="flex flex-col items-center justify-center -mt-5" aria-label="Simular Orçamento">
+      <!-- Botão Central Destacado Estilo App (WhatsApp Eduardo) -->
+      <a href="https://wa.me/5547997784606?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20site%20da%20Essencial%20M%C3%B3veis%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center -mt-5" aria-label="WhatsApp Eduardo">
         <div class="w-13 h-13 p-3.5 rounded-2xl bg-gold-metallic text-obsidian-950 shadow-gold-glow border-2 border-obsidian-950 flex items-center justify-center active:scale-90 transition-transform">
-          <i data-lucide="sparkles" class="w-6 h-6 stroke-[2.2]"></i>
+          <i data-lucide="message-circle" class="w-6 h-6 stroke-[2.2]"></i>
         </div>
-        <span class="text-[10px] font-bold text-gold-champagne mt-1">Orçar</span>
-      </button>
+        <span class="text-[10px] font-bold text-gold-champagne mt-1">WhatsApp</span>
+      </a>
 
       <button onclick="scrollToSection('localizacao')" class="app-nav-item flex flex-col items-center justify-center py-1 text-stone-400 hover:text-gold-champagne transition-colors" data-target="localizacao">
         <i data-lucide="map-pin" class="w-5 h-5 mb-1"></i>
@@ -829,10 +836,7 @@
   ====================================================================== -->
   <script>
     /**
-     * BANCO DE PROJETOS DA ESSENCIAL MÓVEIS SOB MEDIDA
-     * Todos os caminhos apontam diretamente para os arquivos na pasta raiz,
-     * mantendo 3 imagens por projeto (e fácil de adicionar 4ª, 5ª foto se desejar!).
-     * Inclui fallbacks arquitetônicos elegantes para pré-visualização imediata.
+     * DADOS COMPLETOS DOS PROJETOS REALIZADOS (3+ imagens na pasta raiz por projeto)
      */
     const PROJECTS_DATA = [
       {
@@ -840,7 +844,7 @@
         category: 'painel',
         categoryLabel: 'Sala de Estar',
         title: 'Painel Sob Medida',
-        description: 'Painel ripado e liso sob medida com iluminação em LED embutida, passagem oculta de cabos e acabamento sofisticado para valorizar sua sala.',
+        description: 'Painel ripado e liso sob medida com iluminação indireta em LED quente, passagem oculta de cabos e acabamento sofisticado.',
         instagramUrl: 'https://www.instagram.com/essencial_moveis_/p/DgizQmumIwW/',
         images: [
           {
@@ -851,12 +855,12 @@
           {
             src: 'painel2.jpg',
             fallback: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',
-            caption: 'Painel Sob Medida • Detalhe de Acabamento'
+            caption: 'Painel Sob Medida • Detalhe Ripado e LED'
           },
           {
             src: 'painel3.jpg',
             fallback: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85',
-            caption: 'Painel Sob Medida • Iluminação & Harmonia'
+            caption: 'Painel Sob Medida • Acabamento Impecável'
           }
         ]
       },
@@ -973,26 +977,6 @@
     let storyTimer = null;
 
     /**
-     * Handler inteligente de fallback de imagem:
-     * Tenta carregar o arquivo da pasta raiz (ex: painel1.jpg).
-     * Se ainda não existir na pasta, exibe a imagem arquitetônica de apoio
-     * e marca sutilmente o nome do arquivo esperado para facilitar sua organização.
-     */
-    function handleImageFallback(imgElement, expectedFilename) {
-      if (imgElement.dataset.fallbackApplied === 'true') return;
-      imgElement.dataset.fallbackApplied = 'true';
-      const fallbackUrl = imgElement.dataset.fallback;
-      if (fallbackUrl) {
-        imgElement.src = fallbackUrl;
-      }
-      const badge = imgElement.parentElement?.querySelector('.root-file-hint');
-      if (badge) {
-        badge.textContent = `Arquivo raiz: ${expectedFilename}`;
-        badge.classList.remove('hidden');
-      }
-    }
-
-    /**
      * Renderiza a barra de Stories estilo App Mobile/Tablet no topo
      */
     function renderMobileStoriesBar() {
@@ -1016,95 +1000,81 @@
     }
 
     /**
-     * Renderiza os Cards do Portfólio com slider interno para as 3 imagens da pasta raiz
+     * Renderiza os cards de projetos filtrados com carrossel interno de 3+ fotos
      */
-    function renderProjects(filter = 'todos') {
+    function renderProjects(filterCategory = 'todos') {
       const grid = document.getElementById('projects-grid');
       if (!grid) return;
 
-      const filtered = filter === 'todos'
+      const filtered = filterCategory === 'todos'
         ? PROJECTS_DATA
-        : PROJECTS_DATA.filter(p => p.category === filter);
+        : PROJECTS_DATA.filter(p => p.category === filterCategory);
 
       grid.innerHTML = filtered.map(proj => {
-        if (cardSlideState[proj.id] === undefined) {
+        if (typeof cardSlideState[proj.id] !== 'number') {
           cardSlideState[proj.id] = 0;
         }
-        const activeIdx = cardSlideState[proj.id];
-        const currentImg = proj.images[activeIdx];
+        const currentIdx = cardSlideState[proj.id];
+        const currentImg = proj.images[currentIdx];
 
         return `
-          <article class="bg-obsidian-850 border border-gold-subtle rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-gold-primary/60 transition-all duration-300 shadow-lg">
-            <!-- Container da Imagem com Controles de Slide (3 fotos por projeto) -->
-            <div class="relative aspect-[4/3.3] overflow-hidden bg-obsidian-950">
+          <article class="bg-obsidian-850 border border-gold-subtle rounded-3xl overflow-hidden shadow-xl hover:border-gold-primary/60 transition-all duration-300 flex flex-col group">
+            <!-- Área de Imagem / Slider Interativo -->
+            <div class="relative aspect-[4/3] bg-obsidian-950 overflow-hidden">
               <img id="card-img-${proj.id}"
                    src="${currentImg.src}"
                    data-fallback="${currentImg.fallback}"
                    onerror="handleImageFallback(this, '${currentImg.src}')"
-                   onclick="openProjectModal('${proj.id}', ${activeIdx})"
+                   onclick="openProjectModal('${proj.id}', ${currentIdx})"
                    alt="${proj.title}"
-                   class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-700" />
+                   class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-500" />
 
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-black/30 pointer-events-none"></div>
 
-              <!-- Badge Categoria & Contador de Fotos -->
-              <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between pointer-events-none">
-                <span class="px-3 py-1 rounded-full glass-dark border border-gold-subtle text-[11px] font-semibold text-gold-champagne">
-                  ${proj.categoryLabel}
-                </span>
-                <span id="card-counter-${proj.id}" class="px-2.5 py-1 rounded-full glass-dark text-[11px] font-medium text-white">
-                  ${activeIdx + 1}/${proj.images.length}
-                </span>
-              </div>
+              <!-- Tag da Categoria -->
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full glass-dark border border-gold-subtle text-[11px] font-medium text-gold-champagne">
+                ${proj.categoryLabel}
+              </span>
 
-              <!-- Dica discreta caso esteja usando fallback antes de subir a foto na raiz -->
-              <span class="root-file-hint hidden absolute bottom-12 left-3.5 px-2 py-0.5 rounded bg-black/75 text-[10px] text-gold-champagne/90 border border-gold-primary/30 pointer-events-none"></span>
+              <!-- Aviso discreto caso a foto local ainda não tenha sido colocada na raiz -->
+              <span class="root-file-hint hidden absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/80 border border-white/15 text-[10px] text-stone-300"></span>
 
-              <!-- Setas de Navegação entre as 3 imagens -->
-              <button onclick="stepCardImage('${proj.id}', -1)"
-                      class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-gold-primary active:scale-90 transition-all"
-                      aria-label="Foto anterior de ${proj.title}">
+              <!-- Botões Anterior / Próximo do Card -->
+              <button type="button" onclick="slideCard('${proj.id}', -1)" aria-label="Foto anterior"
+                      class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-gold-primary transition-colors">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
               </button>
-              <button onclick="stepCardImage('${proj.id}', 1)"
-                      class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-gold-primary active:scale-90 transition-all"
-                      aria-label="Próxima foto de ${proj.title}">
+              <button type="button" onclick="slideCard('${proj.id}', 1)" aria-label="Próxima foto"
+                      class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-gold-primary transition-colors">
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
 
-              <!-- Dots indicadores das 3+ fotos -->
-              <div class="absolute bottom-3.5 inset-x-0 flex items-center justify-center gap-1.5" id="card-dots-${proj.id}">
-                ${proj.images.map((_, i) => `
-                  <button onclick="setCardImage('${proj.id}', ${i})"
-                          class="h-1.5 rounded-full transition-all ${i === activeIdx ? 'w-6 bg-gold-primary' : 'w-1.5 bg-white/50 hover:bg-white'}"
-                          aria-label="Ver foto ${i + 1}"></button>
+              <!-- Indicadores (Dots) das 3 fotos -->
+              <div id="card-dots-${proj.id}" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
+                ${proj.images.map((_, dotIdx) => `
+                  <button type="button" onclick="setCardSlide('${proj.id}', ${dotIdx})" aria-label="Foto ${dotIdx + 1}"
+                          class="h-1.5 rounded-full transition-all ${dotIdx === currentIdx ? 'w-5 bg-gold-primary' : 'w-1.5 bg-white/45'}"></button>
                 `).join('')}
               </div>
             </div>
 
-            <!-- Conteúdo Editorial do Card -->
+            <!-- Conteúdo e Conversão do Card -->
             <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-serif text-xl font-bold text-white mb-2 group-hover:text-gold-champagne transition-colors">
-                  ${proj.title}
-                </h3>
-                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed mb-5">
-                  ${proj.description}
-                </p>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-white mb-2">${proj.title}</h3>
+                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed mb-5">${proj.description}</p>
               </div>
 
-              <!-- Ações do Card: Ampliar Galeria ou Ver no Instagram -->
-              <div class="flex items-center gap-2.5 pt-4 border-t border-white/10">
-                <button onclick="openProjectModal('${proj.id}', cardSlideState['${proj.id}'])"
-                        class="flex-1 py-2.5 px-3.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 border border-gold-subtle text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition-colors">
+              <div class="pt-4 border-t border-white/10 flex items-center gap-2.5">
+                <button type="button" onclick="openProjectModal('${proj.id}', cardSlideState['${proj.id}'] || 0)"
+                        class="flex-1 bg-obsidian-900 hover:bg-obsidian-700 text-white border border-gold-subtle font-semibold text-xs py-3 px-3.5 rounded-xl flex items-center justify-center gap-1.5 transition-colors">
                   <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-gold-primary"></i>
                   <span>Ver 3 Fotos</span>
                 </button>
-
                 <a href="${proj.instagramUrl}" target="_blank" rel="noopener noreferrer"
-                   class="flex-1 py-2.5 px-3.5 rounded-xl bg-gold-metallic text-obsidian-950 text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-95 transition-opacity">
+                   class="flex-1 bg-gold-metallic text-obsidian-950 font-bold text-xs py-3 px-3.5 rounded-xl flex items-center justify-center gap-1.5 shadow-gold-soft hover:opacity-95 transition-opacity">
                   <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
-                  <span>Ver Post</span>
+                  <span>Instagram</span>
                 </a>
               </div>
             </div>
@@ -1112,68 +1082,64 @@
         `;
       }).join('');
 
-      lucide.createIcons();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
     }
 
     /**
-     * Troca a imagem dentro do card (entre as 3 imagens da pasta raiz)
-     */
-    function setCardImage(projectId, newIndex) {
-      const proj = PROJECTS_DATA.find(p => p.id === projectId);
-      if (!proj) return;
-
-      const total = proj.images.length;
-      const validIndex = ((newIndex % total) + total) % total;
-      cardSlideState[projectId] = validIndex;
-
-      const imgObj = proj.images[validIndex];
-      const imgEl = document.getElementById(`card-img-${projectId}`);
-      const counterEl = document.getElementById(`card-counter-${projectId}`);
-      const dotsEl = document.getElementById(`card-dots-${projectId}`);
-
-      if (imgEl) {
-        imgEl.dataset.fallbackApplied = 'false';
-        imgEl.dataset.fallback = imgObj.fallback;
-        const hint = imgEl.parentElement?.querySelector('.root-file-hint');
-        if (hint) hint.classList.add('hidden');
-        imgEl.src = imgObj.src;
-      }
-
-      if (counterEl) {
-        counterEl.textContent = `${validIndex + 1}/${total}`;
-      }
-
-      if (dotsEl) {
-        dotsEl.innerHTML = proj.images.map((_, i) => `
-          <button onclick="setCardImage('${proj.id}', ${i})"
-                  class="h-1.5 rounded-full transition-all ${i === validIndex ? 'w-6 bg-gold-primary' : 'w-1.5 bg-white/50 hover:bg-white'}"
-                  aria-label="Ver foto ${i + 1}"></button>
-        `).join('');
-      }
-    }
-
-    function stepCardImage(projectId, delta) {
-      const current = cardSlideState[projectId] || 0;
-      setCardImage(projectId, current + delta);
-    }
-
-    /**
-     * Filtro de categorias
+     * Filtra os projetos pelos botões de categoria
      */
     function filterProjects(category) {
       document.querySelectorAll('.filter-btn').forEach(btn => {
-        const isMatch = btn.dataset.filter === category;
-        if (isMatch) {
-          btn.className = 'filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-gold-metallic text-obsidian-950 transition-all';
+        if (btn.dataset.filter === category) {
+          btn.classList.add('active', 'bg-gold-metallic', 'text-obsidian-950', 'font-semibold');
+          btn.classList.remove('bg-obsidian-800', 'text-stone-300', 'border', 'border-white/10', 'font-medium');
         } else {
-          btn.className = 'filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-obsidian-800 text-stone-300 border border-white/10 hover:border-gold-subtle transition-all';
+          btn.classList.remove('active', 'bg-gold-metallic', 'text-obsidian-950', 'font-semibold');
+          btn.classList.add('bg-obsidian-800', 'text-stone-300', 'border', 'border-white/10', 'font-medium');
         }
       });
       renderProjects(category);
     }
 
     /**
-     * MODAL / LIGHTBOX DE PROJETO (Bottom Sheet no Mobile / Lightbox no Desktop)
+     * Navega entre as 3 fotos dentro de um card
+     */
+    function slideCard(projectId, direction) {
+      const proj = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!proj) return;
+      const total = proj.images.length;
+      const nextIdx = ((cardSlideState[projectId] || 0) + direction + total) % total;
+      setCardSlide(projectId, nextIdx);
+    }
+
+    function setCardSlide(projectId, index) {
+      const proj = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!proj) return;
+      cardSlideState[projectId] = index;
+
+      const imgEl = document.getElementById(`card-img-${projectId}`);
+      const dotsEl = document.getElementById(`card-dots-${projectId}`);
+      const targetImg = proj.images[index];
+
+      if (imgEl && targetImg) {
+        imgEl.dataset.fallbackApplied = 'false';
+        imgEl.dataset.fallback = targetImg.fallback;
+        imgEl.onerror = () => handleImageFallback(imgEl, targetImg.src);
+        imgEl.src = targetImg.src;
+      }
+
+      if (dotsEl) {
+        dotsEl.innerHTML = proj.images.map((_, dotIdx) => `
+          <button type="button" onclick="setCardSlide('${proj.id}', ${dotIdx})" aria-label="Foto ${dotIdx + 1}"
+                  class="h-1.5 rounded-full transition-all ${dotIdx === index ? 'w-5 bg-gold-primary' : 'w-1.5 bg-white/45'}"></button>
+        `).join('');
+      }
+    }
+
+    /**
+     * MODAL / LIGHTBOX DE GALERIA DO PROJETO
      */
     function openProjectModal(projectId, slideIndex = 0) {
       const proj = PROJECTS_DATA.find(p => p.id === projectId);
@@ -1193,58 +1159,59 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
-    }
-
-    function updateModalSlide() {
-      if (!currentModalProject) return;
-      const total = currentModalProject.images.length;
-      currentModalSlideIndex = ((currentModalSlideIndex % total) + total) % total;
-
-      const currentImg = currentModalProject.images[currentModalSlideIndex];
-      const mainImgEl = document.getElementById('modal-main-image');
-      mainImgEl.dataset.fallbackApplied = 'false';
-      mainImgEl.dataset.fallback = currentImg.fallback;
-      mainImgEl.src = currentImg.src;
-
-      document.getElementById('modal-file-indicator').textContent =
-        `Foto ${currentModalSlideIndex + 1} de ${total} • ${currentImg.src}`;
-
-      const thumbsEl = document.getElementById('modal-thumbnails');
-      thumbsEl.innerHTML = currentModalProject.images.map((img, i) => `
-        <button onclick="selectModalSlide(${i})"
-                class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${i === currentModalSlideIndex ? 'border-gold-primary scale-105' : 'border-transparent opacity-60 hover:opacity-100'}">
-          <img src="${img.src}" data-fallback="${img.fallback}" onerror="handleImageFallback(this, '${img.src}')" alt="Miniatura ${i + 1}" class="w-full h-full object-cover" />
-        </button>
-      `).join('');
-    }
-
-    function changeModalSlide(delta) {
-      currentModalSlideIndex += delta;
-      updateModalSlide();
-    }
-
-    function selectModalSlide(index) {
-      currentModalSlideIndex = index;
-      updateModalSlide();
+      if (window.lucide) lucide.createIcons();
     }
 
     function closeProjectModal() {
       const modal = document.getElementById('project-modal');
+      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
     }
 
+    function changeModalSlide(direction) {
+      if (!currentModalProject) return;
+      const total = currentModalProject.images.length;
+      currentModalSlideIndex = (currentModalSlideIndex + direction + total) % total;
+      updateModalSlide();
+    }
+
+    function updateModalSlide() {
+      if (!currentModalProject) return;
+      const item = currentModalProject.images[currentModalSlideIndex];
+      const mainImg = document.getElementById('modal-main-image');
+
+      mainImg.dataset.fallbackApplied = 'false';
+      mainImg.dataset.fallback = item.fallback;
+      mainImg.onerror = () => handleImageFallback(mainImg, item.src);
+      mainImg.src = item.src;
+
+      document.getElementById('modal-file-indicator').textContent =
+        `Foto ${currentModalSlideIndex + 1} de ${currentModalProject.images.length} • ${item.src}`;
+
+      const thumbs = document.getElementById('modal-thumbnails');
+      thumbs.innerHTML = currentModalProject.images.map((img, idx) => `
+        <button type="button" onclick="currentModalSlideIndex = ${idx}; updateModalSlide();"
+                class="w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${idx === currentModalSlideIndex ? 'border-gold-primary scale-105' : 'border-transparent opacity-60 hover:opacity-100'}">
+          <img src="${img.src}"
+               data-fallback="${img.fallback}"
+               onerror="handleImageFallback(this, '${img.src}')"
+               alt="${img.caption}"
+               class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
+
     function requestQuoteForCurrentProject() {
       const title = currentModalProject ? currentModalProject.title : 'Móveis Sob Medida';
       closeProjectModal();
-      scrollToSection('orcamento');
-      showToast('Projeto selecionado!', `Personalize seu orçamento para: ${title}`);
+      const msg = `Olá, Eduardo! 🤝 Vi o projeto "${title}" no site da Essencial Móveis e gostaria de um orçamento parecido.`;
+      window.open(`https://wa.me/5547997784606?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
     /**
-     * STORY VIEWER INTERATIVO (Experiência Estilo App Mobile/Tablet)
+     * STORY VIEWER EM TELA CHEIA (Mobile & Tablet App)
      */
     function openStoryViewer(projectIndex) {
       activeStoryProjectIndex = projectIndex;
@@ -1256,6 +1223,16 @@
       document.body.style.overflow = 'hidden';
 
       renderStorySlide();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeStoryViewer() {
+      clearTimeout(storyTimer);
+      const modal = document.getElementById('story-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
     }
 
     function renderStorySlide() {
@@ -1265,29 +1242,26 @@
         closeStoryViewer();
         return;
       }
-
       const slide = proj.images[activeStorySlideIndex];
+
       document.getElementById('story-category-title').textContent = proj.title;
-      document.getElementById('story-file-badge').textContent = `${proj.categoryLabel} • ${activeStorySlideIndex + 1}/${proj.images.length}`;
       document.getElementById('story-caption').textContent = slide.caption;
+      document.getElementById('story-file-badge').textContent = `${proj.categoryLabel} • ${slide.src}`;
       document.getElementById('story-ig-link').href = proj.instagramUrl;
 
-      const imgEl = document.getElementById('story-image');
-      imgEl.dataset.fallbackApplied = 'false';
-      imgEl.dataset.fallback = slide.fallback;
-      imgEl.src = slide.src;
+      const storyImg = document.getElementById('story-image');
+      storyImg.dataset.fallbackApplied = 'false';
+      storyImg.dataset.fallback = slide.fallback;
+      storyImg.onerror = () => handleImageFallback(storyImg, slide.src);
+      storyImg.src = slide.src;
 
-      // Renderiza barras de progresso
-      const barsContainer = document.getElementById('story-progress-bars');
-      barsContainer.innerHTML = proj.images.map((_, idx) => `
+      const bars = document.getElementById('story-progress-bars');
+      bars.innerHTML = proj.images.map((_, idx) => `
         <div class="h-1 flex-1 rounded-full bg-white/25 overflow-hidden">
-          <div class="h-full bg-gold-primary transition-all duration-300 ${idx < activeStorySlideIndex ? 'w-full' : idx === activeStorySlideIndex ? 'w-full' : 'w-0'}"></div>
+          <div class="h-full bg-gold-primary transition-all duration-300 ${idx <= activeStorySlideIndex ? 'w-full' : 'w-0'}"></div>
         </div>
       `).join('');
 
-      lucide.createIcons();
-
-      // Avança automaticamente após 4.5s
       storyTimer = setTimeout(() => {
         nextStorySlide();
       }, 4500);
@@ -1295,6 +1269,7 @@
 
     function nextStorySlide() {
       const proj = PROJECTS_DATA[activeStoryProjectIndex];
+      if (!proj) return;
       if (activeStorySlideIndex < proj.images.length - 1) {
         activeStorySlideIndex++;
         renderStorySlide();
@@ -1316,44 +1291,6 @@
         activeStorySlideIndex = PROJECTS_DATA[activeStoryProjectIndex].images.length - 1;
         renderStorySlide();
       }
-    }
-
-    function closeStoryViewer() {
-      clearTimeout(storyTimer);
-      const modal = document.getElementById('story-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    /**
-     * SIMULADOR DE ORÇAMENTO -> COPIA E ABRE INSTAGRAM @essencial_moveis_
-     */
-    function handleQuoteSubmit(event) {
-      event.preventDefault();
-
-      const checked = Array.from(document.querySelectorAll('input[name="ambiente"]:checked'))
-        .map(el => el.value);
-      const ambientesTexto = checked.length > 0 ? checked.join(', ') : 'Móveis Sob Medida';
-
-      const name = document.getElementById('client-name').value.trim();
-      const city = document.getElementById('client-city').value.trim();
-
-      const message =
-        `Olá, Essencial Móveis! 🤝 Vim pelo site e gostaria de solicitar um orçamento.\n` +
-        `• Ambientes: ${ambientesTexto}\n` +
-        (name ? `• Nome: ${name}\n` : '') +
-        (city ? `• Local: ${city}\n` : '');
-
-      copyTextToClipboard(message);
-      showToast(
-        'Mensagem pronta e copiada!',
-        'Cole no Direct do Instagram @essencial_moveis_ que acabamos de abrir.'
-      );
-
-      setTimeout(() => {
-        window.open('https://www.instagram.com/essencial_moveis_/', '_blank', 'noopener,noreferrer');
-      }, 900);
     }
 
     /**
