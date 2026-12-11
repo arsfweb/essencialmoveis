@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Essencial Móveis Sob Medida | Há 12 anos realizando sonhos em Itajaí - SC</title>
+  <meta name="description" content="Melhor em móveis para você. Há 12 anos realizando sonhos em Itajaí - SC. Projetos exclusivos sob medida: cozinhas, painéis, quartos e escritórios." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (Editorial Luxo) & Plus Jakarta Sans (Interface Moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#070707',
+              900: '#0B0B0B',
+              850: '#111111',
+              800: '#161616',
+              700: '#222222',
+            },
+            gold: {
+              light: '#F3E5AB',
+              champagne: '#E5C585',
+              primary: '#D4AF37',
+              bronze: '#B88946',
+              dark: '#8C6226',
+            }
+          },
+          boxShadow: {
+            'gold-glow': '0 10px 35px -5px rgba(212, 175, 55, 0.28)',
+            'gold-soft': '0 4px 20px rgba(200, 157, 84, 0.15)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base & Safe Areas */
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    body {
+      background-color: #070707;
+      color: #F5F5F4;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Gradientes Dourados Metálicos inspirados na logo */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 38%, #B88946 70%, #F3E5AB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bg-gold-metallic {
+      background: linear-gradient(135deg, #E8CE8E 0%, #C89D54 50%, #9E7332 100%);
+    }
+
+    .bg-gold-metallic:hover {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B88946 100%);
+    }
+
+    .border-gold-subtle {
+      border-color: rgba(212, 175, 55, 0.22);
+    }
+
+    /* Brilho deslizante nos botões principais */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 4s infinite;
+    }
+    @keyframes shimmer {
+      0%, 65% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    /* Anel gradiente estilo Instagram Story */
+    .story-ring {
+      background: linear-gradient(135deg, #F3E5AB, #D4AF37, #8C6226, #E5C585);
+      padding: 2.5px;
+    }
+
+    /* Esconder scrollbar mantendo scroll tátil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Efeito Glassmorphism */
+    .glass-dark {
+      background: rgba(12, 12, 12, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Animação suave de entrada */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Safe Area padding para Bottom Navigation no Mobile/Tablet */
+    .pb-safe-nav {
+      padding-bottom: calc(5.25rem + var(--sab));
+    }
+    .bottom-nav-safe {
+      padding-bottom: max(0.6rem, var(--sab));
+    }
+  </style>
+</head>
+<body class="pb-safe-nav lg:pb-0 selection:bg-gold-primary selection:text-obsidian-950">
+
+  <!-- =====================================================================
+       TOAST / NOTIFICAÇÃO FLUTUANTE (Substitui qualquer alert)
+  ====================================================================== -->
+  <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4 w-[92%] max-w-md">
+    <div class="glass-dark border border-gold-primary/50 rounded-2xl px-4 py-3.5 shadow-gold-glow flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gold-metallic flex items-center justify-center text-obsidian-950 shrink-0">
+        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+      </div>
+      <div class="text-left">
+        <p id="toast-title" class="text-sm font-semibold text-white">Pronto para enviar!</p>
+        <p id="toast-message" class="text-xs text-stone-300">Resumo copiado. Abrindo o Instagram...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HEADER DESKTOP (Site Institucional Luxo > 1024px) & TOP BAR APP (<= 1024px)
+  ====================================================================== -->
+  <header class="sticky top-0 z-50 glass-dark border-b border-gold-subtle transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
+      
+      <!-- Identidade Visual / Logo fiel à imagem enviada -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <!-- SVG Metálico Dourado inspirado na logo oficial -->
+        <div class="flex flex-col items-center">
+          <div class="flex items-center gap-1">
+            <span class="font-serif text-xl sm:text-2xl lg:text-[26px] font-bold tracking-[0.22em] text-gold-gradient leading-none">
+              ESSENCIAL
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-1 w-full">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold-primary to-gold-champagne"></span>
+            <span class="text-[8px] sm:text-[9px] tracking-[0.28em] uppercase text-gold-champagne/90 font-medium whitespace-nowrap">
+              Móveis Sob Medida
+            </span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-gold-primary to-gold-champagne"></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop (> 1024px) -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-stone-300">
+        <a href="#inicio" class="hover:text-gold-champagne transition-colors">Início</a>
+        <a href="#portfolio" class="hover:text-gold-champagne transition-colors">Projetos Realizados</a>
+        <a href="#diferenciais" class="hover:text-gold-champagne transition-colors">12 Anos de História</a>
+        <a href="#orcamento" class="hover:text-gold-champagne transition-colors">Simular Projeto</a>
+        <a href="#localizacao" class="hover:text-gold-champagne transition-colors">Itajaí - SC</a>
+      </nav>
+
+      <!-- Ações Direita (Desktop CTA + Mobile App Quick Action) -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Selo 12 anos no Mobile -->
+        <span class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-obsidian-800 border border-gold-subtle text-[11px] font-medium text-gold-champagne">
+          <i data-lucide="award" class="w-3.5 h-3.5 text-gold-primary"></i>
+          12 Anos
+        </span>
+
+        <!-- Botão Instagram Direct -->
+        <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
+           class="btn-shimmer inline-flex items-center gap-2 bg-gold-metallic text-obsidian-950 font-bold text-xs sm:text-sm px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full shadow-gold-soft hover:scale-[1.02] active:scale-95 transition-all">
+          <i data-lucide="instagram" class="w-4 h-4 stroke-[2.2]"></i>
+          <span class="hidden sm:inline">Solicitar Orçamento</span>
+          <span class="sm:hidden">Direct</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         APP STORIES / DESTAQUES INTERATIVOS (Visível em Mobile & Tablet <= 1024px)
+         Simula a experiência nativa de um App de alto padrão
+    ==================================================================== -->
+    <div class="lg:hidden border-t border-white/5 bg-obsidian-900/90 py-2.5 px-3">
+      <div class="flex items-center gap-3.5 overflow-x-auto no-scrollbar" id="mobile-stories-bar">
+        <!-- Gerado dinamicamente via JS para abrir Story Viewer em tela cheia -->
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MODAL VISUALIZADOR DE STORIES (App Experience Mobile/Tablet)
+  ====================================================================== -->
+  <div id="story-modal" class="fixed inset-0 z-[100] bg-black hidden flex-col justify-between select-none">
+    <!-- Barras de Progresso no Topo -->
+    <div class="pt-4 px-3 z-20 bg-gradient-to-b from-black/80 to-transparent">
+      <div id="story-progress-bars" class="flex gap-1.5 mb-3"></div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full story-ring">
+            <div class="w-full h-full rounded-full bg-obsidian-950 flex items-center justify-center font-serif text-xs font-bold text-gold-primary">
+              EM
+            </div>
+          </div>
+          <div>
+            <p id="story-category-title" class="text-sm font-semibold text-white leading-tight">Essencial Móveis</p>
+            <p class="text-[11px] text-gold-champagne">@essencial_moveis_ • Itajaí SC</p>
+          </div>
+        </div>
+        <button onclick="closeStoryViewer()" class="p-2 rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Fechar story">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Imagem Central do Story -->
+    <div class="relative flex-1 flex items-center justify-center overflow-hidden my-2">
+      <img id="story-image" src="" alt="Projeto Essencial Móveis" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/30 pointer-events-none"></div>
+
+      <!-- Áreas de toque Esquerda/Direita para navegar no Story -->
+      <button onclick="prevStorySlide()" class="absolute inset-y-0 left-0 w-1/3 z-10 focus:outline-none" aria-label="Anterior"></button>
+      <button onclick="nextStorySlide()" class="absolute inset-y-0 right-0 w-2/3 z-10 focus:outline-none" aria-label="Próximo"></button>
+
+      <!-- Legenda e CTA do Story -->
+      <div class="absolute bottom-6 inset-x-4 z-20 text-left">
+        <span id="story-file-badge" class="inline-block text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/70 border border-gold-primary/40 text-gold-champagne mb-2">
+          Projeto Sob Medida
+        </span>
+        <h3 id="story-caption" class="font-serif text-xl font-bold text-white mb-3">Acabamento Impecável</h3>
+        <div class="flex gap-2">
+          <a id="story-ig-link" href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
+             class="flex-1 bg-gold-metallic text-obsidian-950 font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-gold-glow">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            Ver Post no Instagram
+          </a>
+          <button onclick="closeStoryViewer(); scrollToSection('orcamento');"
+                  class="bg-white/15 backdrop-blur-md text-white font-semibold text-xs py-3 px-4 rounded-xl border border-white/20">
+            Orçar Este
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SEÇÃO 1: HERO SECTION (Imponente no Desktop + Card App no Mobile)
+  ====================================================================== -->
+  <section id="inicio" class="relative overflow-hidden pt-6 pb-12 lg:py-24">
+    <!-- Glows de iluminação dourada sutil -->
+    <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-gold-primary/15 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[360px] h-[360px] bg-gold-bronze/10 rounded-full blur-[110px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- Coluna Principal de Copy e Conversão -->
+        <div class="lg:col-span-7 text-center lg:text-left animate-fade-up">
+          <!-- Badge de Autoridade -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-800/90 border border-gold-subtle mb-5 shadow-gold-soft">
+            <span class="w-2 h-2 rounded-full bg-gold-primary animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-medium text-gold-champagne tracking-wide">
+              Há 12 anos realizando sonhos 🤝 • Itajaí - SC
+            </span>
+          </div>
+
+          <!-- Headline Editorial -->
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.14] tracking-tight text-white mb-4">
+            Melhor em <span class="text-gold-gradient">móveis sob medida</span> para você.
+          </h1>
+
+          <p class="text-stone-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-7">
+            Transformamos cada centímetro do seu lar ou escritório em Itajaí e região com marcenaria de alto padrão, design exclusivo e acabamento impecável.
+          </p>
+
+          <!-- Botões de Alta Conversão -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 mb-8">
+            <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
+               class="btn-shimmer bg-gold-metallic text-obsidian-950 font-bold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-gold-glow flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-[0.98] transition-all">
+              <i data-lucide="instagram" class="w-5 h-5 stroke-[2.2]"></i>
+              <span>Pedir Orçamento no Instagram</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+
+            <a href="#portfolio"
+               class="bg-obsidian-800/90 hover:bg-obsidian-700 text-white border border-gold-subtle font-semibold text-sm sm:text-base px-7 py-4 rounded-2xl flex items-center justify-center gap-2 transition-all">
+              <i data-lucide="sparkles" class="w-4 h-4 text-gold-primary"></i>
+              <span>Ver Projetos Entregues</span>
+            </a>
+          </div>
+
+          <!-- Métricas / Prova Social Rápida -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto lg:mx-0 pt-5 border-t border-white/10">
+            <div class="bg-obsidian-850/80 border border-white/5 rounded-2xl p-3 sm:p-4 text-center lg:text-left">
+              <p class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient">12+ Anos</p>
+              <p class="text-[11px] sm:text-xs text-stone-400 mt-0.5">De tradição e confiança</p>
+            </div>
+            <div class="bg-obsidian-850/80 border border-white/5 rounded-2xl p-3 sm:p-4 text-center lg:text-left">
+              <p class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient">100% MDF</p>
+              <p class="text-[11px] sm:text-xs text-stone-400 mt-0.5">Alta densidade e ferragens</p>
+            </div>
+            <div class="bg-obsidian-850/80 border border-white/5 rounded-2xl p-3 sm:p-4 text-center lg:text-left">
+              <p class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient">Sob Medida</p>
+              <p class="text-[11px] sm:text-xs text-stone-400 mt-0.5">Projeto 3D exclusivo</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Visual: Vitrine Interativa Destaque (Usa cozinha.jpg / painel1.jpg da raiz) -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-gold-subtle bg-obsidian-850 shadow-2xl group">
+            <!-- Imagem Hero principal puxando da pasta raiz com fallback elegante -->
+            <div class="aspect-[4/4.3] sm:aspect-[16/11] lg:aspect-[4/4.6] relative overflow-hidden">
+              <img src="cozinha.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
+                   onerror="handleImageFallback(this, 'cozinha.jpg')"
+                   alt="Cozinha Planejada Essencial Móveis Sob Medida"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/30 to-transparent"></div>
+
+              <!-- Tag Superior Instagram -->
+              <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
+                 class="absolute top-4 left-4 glass-dark border border-gold-subtle px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-medium text-white hover:border-gold-primary transition-colors">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>@essencial_moveis_</span>
+              </a>
+
+              <!-- Card Flutuante Inferior estilo App -->
+              <div class="absolute bottom-4 inset-x-4 glass-dark border border-gold-subtle rounded-2xl p-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-widest text-gold-champagne font-semibold">Showroom & Fábrica</p>
+                    <p class="text-sm sm:text-base font-bold text-white mt-0.5">Rua José Pereira Liberato, 3149</p>
+                    <p class="text-xs text-stone-400">São Judas • Itajaí - SC</p>
+                  </div>
+                  <a href="#localizacao" class="w-11 h-11 rounded-xl bg-gold-metallic text-obsidian-950 flex items-center justify-center shrink-0 hover:scale-105 transition-transform" aria-label="Ver no mapa">
+                    <i data-lucide="map-pin" class="w-5 h-5 stroke-[2.2]"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SEÇÃO 2: PORTFÓLIO DE PROJETOS REALIZADOS (3 IMAGENS POR CATEGORIA)
+       Lê diretamente:
+       - painel1.jpg, painel2.jpg, painel3.jpg
+       - quarto.jpg, quarto2.jpg, quarto3.jpg
+       - planejado.jpg, planejado2.jpg, planejado3.jpg
+       - cozinha.jpg, cozinha2.jpg, cozinha3.jpg
+       - escritorio.jpg, escritorio2.jpg, escritorio3.jpg
+  ====================================================================== -->
+  <section id="portfolio" class="py-12 lg:py-24 bg-obsidian-900/70 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabeçalho da Seção -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-primary font-semibold block mb-2">
+            Portfólio Oficial
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white">
+            Ambientes que inspiram <span class="text-gold-gradient">sofisticação</span>
+          </h2>
+          <p class="text-stone-400 text-sm sm:text-base mt-2 max-w-2xl">
+            Deslize pelas fotos de cada projeto real entregue pela nossa equipe ou toque para ampliar e conferir o post original no Instagram.
+          </p>
+        </div>
+
+        <!-- Filtros Horizontais Estilo App (Scroll-snap no mobile) -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+          <button onclick="filterProjects('todos')" data-filter="todos"
+                  class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-gold-metallic text-obsidian-950 transition-all">
+            Todos os Projetos
+          </button>
+          <button onclick="filterProjects('painel')" data-filter="painel"
+                  class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-obsidian-800 text-stone-300 border border-white/10 hover:border-gold-subtle transition-all">
+            Painel Sob Medida
+          </button>
+          <button onclick="filterProjects('quarto')" data-filter="quarto"
+                  class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-obsidian-800 text-stone-300 border border-white/10 hover:border-gold-subtle transition-all">
+            Quartinho de Menina
+          </button>
+          <button onclick="filterProjects('planejado')" data-filter="planejado"
+                  class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-obsidian-800 text-stone-300 border border-white/10 hover:border-gold-subtle transition-all">
+            Aproveitamento de Espaço
+          </button>
+          <button onclick="filterProjects('cozinha')" data-filter="cozinha"
+                  class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-obsidian-800 text-stone-300 border border-white/10 hover:border-gold-subtle transition-all">
+            Cozinha Planejada
+          </button>
+          <button onclick="filterProjects('escritorio')" data-filter="escritorio"
+                  class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-obsidian-800 text-stone-300 border border-white/10 hover:border-gold-subtle transition-all">
+            Escritório
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid / Vitrine de Projetos (Renderizado via JS com suporte a 3+ imagens por projeto) -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Cards inseridos dinamicamente -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SEÇÃO 3: DIFERENCIAIS & AUTORIDADE (12 ANOS REALIZANDO SONHOS)
+  ====================================================================== -->
+  <section id="diferenciais" class="py-14 lg:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-primary font-semibold block mb-2">
+          Excelência em Cada Detalhe
+        </span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white">
+          Por que escolher a <span class="text-gold-gradient">Essencial Móveis?</span>
+        </h2>
+        <p class="text-stone-400 text-sm sm:text-base mt-3">
+          Há 12 anos realizando sonhos 🤝 em Itajaí e região, unindo marcenaria artesanal de precisão com os melhores materiais do mercado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1 -->
+        <div class="bg-obsidian-850 border border-gold-subtle rounded-3xl p-6 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gold-primary/15 border border-gold-primary/30 flex items-center justify-center text-gold-primary mb-5">
+            <i data-lucide="ruler" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-white mb-2">Aproveitamento Total</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">
+            Móveis sob medida pensados milimetricamente para aproveitar cada espaço útil do seu ambiente com inteligência e beleza.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-obsidian-850 border border-gold-subtle rounded-3xl p-6 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gold-primary/15 border border-gold-primary/30 flex items-center justify-center text-gold-primary mb-5">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-white mb-2">12 Anos de Tradição</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">
+            Sede própria no Bairro São Judas em Itajaí - SC, garantindo segurança, pós-venda dedicado e compromisso com prazos.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-obsidian-850 border border-gold-subtle rounded-3xl p-6 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gold-primary/15 border border-gold-primary/30 flex items-center justify-center text-gold-primary mb-5">
+            <i data-lucide="gem" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-white mb-2">Acabamento Nobre</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">
+            Chapas de MDF de alta resistência, fitas de borda impermeáveis, iluminação em LED embutida e ferragens com amortecimento.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-obsidian-850 border border-gold-subtle rounded-3xl p-6 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gold-primary/15 border border-gold-primary/30 flex items-center justify-center text-gold-primary mb-5">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-white mb-2">Projeto Personalizado</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">
+            Atendimento consultivo direto com nossa equipe para transformar suas referências do Instagram em realidade.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SEÇÃO 4: SIMULADOR INTERATIVO DE ORÇAMENTO (ALTA CONVERSÃO INSTAGRAM)
+       Monta a mensagem perfeita, copia automaticamente e leva para @essencial_moveis_
+  ====================================================================== -->
+  <section id="orcamento" class="py-14 lg:py-24 bg-gradient-to-b from-obsidian-900 to-obsidian-950 border-t border-gold-subtle">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-obsidian-850 border border-gold-primary/35 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-gold-glow relative overflow-hidden">
+        <!-- Detalhe decorativo -->
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-gold-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-primary/15 text-gold-champagne text-xs font-semibold mb-3">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              Atendimento Rápido
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug mb-3">
+              Monte seu pedido de <span class="text-gold-gradient">orçamento</span> em 30 segundos
+            </h2>
+            <p class="text-stone-400 text-sm leading-relaxed mb-5">
+              Selecione os ambientes que deseja mobiliar. Nós geramos a descrição pronta, copiamos automaticamente e abrimos o Direct do nosso Instagram para você!
+            </p>
+            <div class="p-4 rounded-2xl bg-obsidian-900/90 border border-white/5 text-xs text-stone-300 space-y-2">
+              <p class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold-primary shrink-0"></i>
+                <span>Sem compromisso e atendimento humanizado</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold-primary shrink-0"></i>
+                <span>Atendemos Itajaí, Balneário Camboriú e região</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gold-champagne font-semibold mb-2.5">
+                  1. Quais ambientes você deseja planejar?
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="ambient-options">
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="ambiente" value="Cozinha Planejada" class="peer sr-only" checked />
+                    <div class="px-3 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-xs sm:text-sm text-stone-300 font-medium text-center peer-checked:border-gold-primary peer-checked:bg-gold-primary/15 peer-checked:text-white transition-all">
+                      Cozinha
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="ambiente" value="Painel / Sala" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-xs sm:text-sm text-stone-300 font-medium text-center peer-checked:border-gold-primary peer-checked:bg-gold-primary/15 peer-checked:text-white transition-all">
+                      Painel / Sala
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="ambiente" value="Quarto / Closet" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-xs sm:text-sm text-stone-300 font-medium text-center peer-checked:border-gold-primary peer-checked:bg-gold-primary/15 peer-checked:text-white transition-all">
+                      Quarto / Closet
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="ambiente" value="Quarto Infantil" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-xs sm:text-sm text-stone-300 font-medium text-center peer-checked:border-gold-primary peer-checked:bg-gold-primary/15 peer-checked:text-white transition-all">
+                      Quarto Infantil
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="ambiente" value="Escritório / Comercial" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-xs sm:text-sm text-stone-300 font-medium text-center peer-checked:border-gold-primary peer-checked:bg-gold-primary/15 peer-checked:text-white transition-all">
+                      Escritório
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="ambiente" value="Imóvel Completo" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-xs sm:text-sm text-stone-300 font-medium text-center peer-checked:border-gold-primary peer-checked:bg-gold-primary/15 peer-checked:text-white transition-all">
+                      Apê Completo
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="client-name" class="block text-xs text-stone-400 mb-1.5">Seu Nome</label>
+                  <input type="text" id="client-name" placeholder="Ex: Mariana Silva"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-primary transition-colors" />
+                </div>
+                <div>
+                  <label for="client-city" class="block text-xs text-stone-400 mb-1.5">Bairro / Cidade</label>
+                  <input type="text" id="client-city" placeholder="Ex: São Judas, Itajaí - SC"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-primary transition-colors" />
+                </div>
+              </div>
+
+              <button type="submit"
+                      class="btn-shimmer w-full bg-gold-metallic text-obsidian-950 font-bold text-sm sm:text-base py-4 px-6 rounded-2xl shadow-gold-glow flex items-center justify-center gap-2.5 hover:scale-[1.01] active:scale-[0.99] transition-all">
+                <i data-lucide="instagram" class="w-5 h-5 stroke-[2.2]"></i>
+                <span>Copiar Resumo e Ir para o Instagram</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SEÇÃO 5: LOCALIZAÇÃO & MAPA OFICIAL EM ITAJAÍ - SC
+  ====================================================================== -->
+  <section id="localizacao" class="py-14 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Card de Endereço e Informações -->
+        <div class="lg:col-span-5 bg-obsidian-850 border border-gold-subtle rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-primary font-semibold block mb-2">
+              Venha nos Visitar
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-4">
+              Essencial Móveis <span class="text-gold-gradient">Itajaí</span>
+            </h2>
+            <p class="text-stone-400 text-sm leading-relaxed mb-6">
+              Conheça de perto nossos acabamentos, amostras de MDF, ferragens e converse pessoalmente sobre o projeto dos seus sonhos.
+            </p>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-obsidian-900 border border-white/5">
+                <div class="w-10 h-10 rounded-xl bg-gold-primary/15 text-gold-primary flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gold-champagne font-semibold uppercase tracking-wider">Endereço</p>
+                  <p class="text-sm font-medium text-white mt-0.5">Rua: José Pereira Liberato Nº 3149</p>
+                  <p class="text-xs text-stone-400">Bairro: São Judas • Itajaí - SC</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-obsidian-900 border border-white/5">
+                <div class="w-10 h-10 rounded-xl bg-gold-primary/15 text-gold-primary flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="handshake" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gold-champagne font-semibold uppercase tracking-wider">Nossa Missão</p>
+                  <p class="text-sm font-medium text-white mt-0.5">Melhor em móveis para você 🤝</p>
+                  <p class="text-xs text-stone-400">Há 12 anos realizando sonhos 🤝</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+            <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
+               class="flex-1 bg-gold-metallic text-obsidian-950 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:opacity-95 transition-opacity">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Agendar Horário</span>
+            </a>
+            <button onclick="copyAddress()"
+                    class="flex-1 bg-obsidian-900 hover:bg-obsidian-700 text-white border border-gold-subtle font-semibold text-xs sm:text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="copy" class="w-4 h-4 text-gold-primary"></i>
+              <span>Copiar Endereço</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mapa Google Maps Incorporado Exatamente Conforme Fornecido -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-gold-subtle bg-obsidian-850 min-h-[340px] sm:min-h-[420px] shadow-2xl relative">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14231.500014912497!2d-48.695628160449225!3d-26.90746179999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94d8cd713766ba21%3A0xc08b23a1aa442fce!2sEssencial%20M%C3%B3veis!5e0!3m2!1spt-BR!2sbr!4v1796991975698!5m2!1spt-BR!2sbr"
+            class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Localização Essencial Móveis Sob Medida em Itajaí SC">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       RODAPÉ INSTITUCIONAL
+  ====================================================================== -->
+  <footer class="bg-obsidian-950 border-t border-gold-subtle py-10 lg:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <span class="font-serif text-xl font-bold tracking-[0.22em] text-gold-gradient block">
+          ESSENCIAL
+        </span>
+        <span class="text-[10px] tracking-[0.26em] uppercase text-gold-champagne/80 block mt-0.5">
+          Móveis Sob Medida
+        </span>
+        <p class="text-xs text-stone-400 mt-3">
+          Rua José Pereira Liberato, Nº 3149 • Bairro São Judas • Itajaí - SC
+        </p>
+      </div>
+
+      <div class="text-center md:text-right space-y-2">
+        <p class="text-xs text-stone-300 font-medium">
+          Melhor em móveis para você 🤝 • Há 12 anos realizando sonhos 🤝
+        </p>
+        <div class="flex items-center justify-center md:justify-end gap-4 text-xs text-stone-400">
+          <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer" class="text-gold-champagne hover:underline flex items-center gap-1.5">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            @essencial_moveis_
+          </a>
+          <span>•</span>
+          <span>© 2026 Essencial Móveis</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APP BOTTOM NAVIGATION BAR (EXCLUSIVO MOBILE & TABLET <= 1024px)
+       Faz a página agir como um aplicativo nativo top de linha
+  ====================================================================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-50 glass-dark border-t border-gold-subtle bottom-nav-safe px-2 pt-2 shadow-[0_-10px_30px_rgba(0,0,0,0.85)]" aria-label="Navegação do Aplicativo">
+    <div class="grid grid-cols-5 items-center max-w-lg mx-auto">
+      <button onclick="scrollToSection('inicio')" class="app-nav-item flex flex-col items-center justify-center py-1 text-gold-primary transition-colors" data-target="inicio">
+        <i data-lucide="home" class="w-5 h-5 mb-1"></i>
+        <span class="text-[10px] font-semibold">Início</span>
+      </button>
+
+      <button onclick="scrollToSection('portfolio')" class="app-nav-item flex flex-col items-center justify-center py-1 text-stone-400 hover:text-gold-champagne transition-colors" data-target="portfolio">
+        <i data-lucide="layout-grid" class="w-5 h-5 mb-1"></i>
+        <span class="text-[10px] font-medium">Projetos</span>
+      </button>
+
+      <!-- Botão Central Destacado Estilo App -->
+      <button onclick="scrollToSection('orcamento')" class="flex flex-col items-center justify-center -mt-5" aria-label="Simular Orçamento">
+        <div class="w-13 h-13 p-3.5 rounded-2xl bg-gold-metallic text-obsidian-950 shadow-gold-glow border-2 border-obsidian-950 flex items-center justify-center active:scale-90 transition-transform">
+          <i data-lucide="sparkles" class="w-6 h-6 stroke-[2.2]"></i>
+        </div>
+        <span class="text-[10px] font-bold text-gold-champagne mt-1">Orçar</span>
+      </button>
+
+      <button onclick="scrollToSection('localizacao')" class="app-nav-item flex flex-col items-center justify-center py-1 text-stone-400 hover:text-gold-champagne transition-colors" data-target="localizacao">
+        <i data-lucide="map-pin" class="w-5 h-5 mb-1"></i>
+        <span class="text-[10px] font-medium">Itajaí</span>
+      </button>
+
+      <a href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1 text-stone-400 hover:text-gold-champagne transition-colors">
+        <i data-lucide="instagram" class="w-5 h-5 mb-1"></i>
+        <span class="text-[10px] font-medium">Instagram</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       MODAL / LIGHTBOX DE GALERIA DO PROJETO (Tela Cheia + Bottom Sheet Mobile)
+  ====================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-[110] bg-black/90 backdrop-blur-md hidden items-end lg:items-center justify-center p-0 lg:p-6">
+    <div class="bg-obsidian-850 border-t lg:border border-gold-subtle w-full max-w-4xl rounded-t-3xl lg:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      
+      <!-- Barra superior do Modal -->
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <span id="modal-category-badge" class="text-[11px] uppercase tracking-widest text-gold-primary font-semibold">Projeto Realizado</span>
+          <h3 id="modal-title" class="font-serif text-lg sm:text-xl font-bold text-white">Título do Projeto</h3>
+        </div>
+        <button onclick="closeProjectModal()" class="w-9 h-9 rounded-full bg-obsidian-800 text-stone-300 hover:text-white flex items-center justify-center" aria-label="Fechar detalhes">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Área Principal da Foto + Navegação -->
+      <div class="relative bg-black flex-1 min-h-[280px] sm:min-h-[400px] flex items-center justify-center overflow-hidden">
+        <img id="modal-main-image" src="" alt="Visualização do Projeto" class="max-h-[55vh] w-full object-contain" />
+        
+        <button onclick="changeModalSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-dark border border-gold-subtle text-white flex items-center justify-center hover:border-gold-primary" aria-label="Foto anterior">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button onclick="changeModalSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-dark border border-gold-subtle text-white flex items-center justify-center hover:border-gold-primary" aria-label="Próxima foto">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Indicador de arquivo na pasta raiz -->
+        <span id="modal-file-indicator" class="absolute bottom-3 left-3 px-3 py-1 rounded-full glass-dark border border-white/10 text-[11px] text-stone-300">
+          Foto 1 de 3
+        </span>
+      </div>
+
+      <!-- Miniaturas (3+ fotos da pasta raiz) + Ações -->
+      <div class="p-5 bg-obsidian-900 border-t border-white/10 space-y-4">
+        <div id="modal-thumbnails" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+          <!-- Miniaturas inseridas via JS -->
+        </div>
+
+        <p id="modal-description" class="text-xs sm:text-sm text-stone-300 leading-relaxed"></p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a id="modal-ig-btn" href="https://www.instagram.com/essencial_moveis_/" target="_blank" rel="noopener noreferrer"
+             class="flex-1 bg-gold-metallic text-obsidian-950 font-bold text-xs sm:text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 shadow-gold-soft">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>Ver Post Original no Instagram</span>
+          </a>
+          <button onclick="requestQuoteForCurrentProject()"
+                  class="flex-1 bg-obsidian-800 hover:bg-obsidian-700 text-white border border-gold-subtle font-semibold text-xs sm:text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4 text-gold-primary"></i>
+            <span>Quero um Projeto Assim</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: DADOS DOS PROJETOS, CARROSSÉIS, STORIES E CONVERSÃO
+  ====================================================================== -->
+  <script>
+    /**
+     * BANCO DE PROJETOS DA ESSENCIAL MÓVEIS SOB MEDIDA
+     * Todos os caminhos apontam diretamente para os arquivos na pasta raiz,
+     * mantendo 3 imagens por projeto (e fácil de adicionar 4ª, 5ª foto se desejar!).
+     * Inclui fallbacks arquitetônicos elegantes para pré-visualização imediata.
+     */
+    const PROJECTS_DATA = [
+      {
+        id: 'painel',
+        category: 'painel',
+        categoryLabel: 'Sala de Estar',
+        title: 'Painel Sob Medida',
+        description: 'Painel ripado e liso sob medida com iluminação em LED embutida, passagem oculta de cabos e acabamento sofisticado para valorizar sua sala.',
+        instagramUrl: 'https://www.instagram.com/essencial_moveis_/p/DgizQmumIwW/',
+        images: [
+          {
+            src: 'painel1.jpg',
+            fallback: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85',
+            caption: 'Painel Sob Medida • Vista Principal'
+          },
+          {
+            src: 'painel2.jpg',
+            fallback: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',
+            caption: 'Painel Sob Medida • Detalhe de Acabamento'
+          },
+          {
+            src: 'painel3.jpg',
+            fallback: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85',
+            caption: 'Painel Sob Medida • Iluminação & Harmonia'
+          }
+        ]
+      },
+      {
+        id: 'quarto',
+        category: 'quarto',
+        categoryLabel: 'Dormitório Infantil',
+        title: 'Quartinho de Menina',
+        description: 'Ambiente delicado, funcional e acolhedor projetado sob medida para acompanhar cada fase com organização, segurança e encanto.',
+        instagramUrl: 'https://www.instagram.com/essencial_moveis_/p/DgdfSR7mMw6/',
+        images: [
+          {
+            src: 'quarto.jpg',
+            fallback: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=85',
+            caption: 'Quartinho de Menina • Projeto Completo'
+          },
+          {
+            src: 'quarto2.jpg',
+            fallback: 'https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?auto=format&fit=crop&w=900&q=85',
+            caption: 'Quartinho de Menina • Detalhes Sob Medida'
+          },
+          {
+            src: 'quarto3.jpg',
+            fallback: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=85',
+            caption: 'Quartinho de Menina • Marcenaria Exclusiva'
+          }
+        ]
+      },
+      {
+        id: 'planejado',
+        category: 'planejado',
+        categoryLabel: 'Soluções Inteligentes',
+        title: 'Aproveitamento de Espaço',
+        description: 'Móveis sob medida, pensados para aproveitar cada espaço com ergonomia, divisórias inteligentes e estética limpa.',
+        instagramUrl: 'https://www.instagram.com/essencial_moveis_/p/Dfspn5iIFhI/',
+        images: [
+          {
+            src: 'planejado.jpg',
+            fallback: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85',
+            caption: 'Móveis sob medida, pensados para aproveitar cada espaço'
+          },
+          {
+            src: 'planejado2.jpg',
+            fallback: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85',
+            caption: 'Integração Perfeita de Ambientes'
+          },
+          {
+            src: 'planejado3.jpg',
+            fallback: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=85',
+            caption: 'Cada Centímetro Valorizado'
+          }
+        ]
+      },
+      {
+        id: 'cozinha',
+        category: 'cozinha',
+        categoryLabel: 'Coração da Casa',
+        title: 'Cozinha Planejada',
+        description: 'Cozinha planejada de alto padrão com ferragens com amortecimento suave, torres quentes sob medida e resistência máxima para o dia a dia.',
+        instagramUrl: 'https://www.instagram.com/essencial_moveis_/p/DZI6WvNGCPA/',
+        images: [
+          {
+            src: 'cozinha.jpg',
+            fallback: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85',
+            caption: 'Cozinha Planejada • Design Contemporâneo'
+          },
+          {
+            src: 'cozinha2.jpg',
+            fallback: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=85',
+            caption: 'Cozinha Planejada • Funcionalidade & Estilo'
+          },
+          {
+            src: 'cozinha3.jpg',
+            fallback: 'https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=900&q=85',
+            caption: 'Cozinha Planejada • Acabamento Premium'
+          }
+        ]
+      },
+      {
+        id: 'escritorio',
+        category: 'escritorio',
+        categoryLabel: 'Corporativo & Home Office',
+        title: 'Escritório Sob Medida',
+        description: 'Ambiente corporativo ou home office projetado para produtividade, organização impecável e imponência para receber seus clientes.',
+        instagramUrl: 'https://www.instagram.com/essencial_moveis_/p/DPM8K7QgZWs/',
+        images: [
+          {
+            src: 'escritorio.jpg',
+            fallback: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85',
+            caption: 'Escritório Sob Medida • Sofisticação & Foco'
+          },
+          {
+            src: 'escritorio2.jpg',
+            fallback: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85',
+            caption: 'Escritório Sob Medida • Organização Inteligente'
+          },
+          {
+            src: 'escritorio3.jpg',
+            fallback: 'https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=900&q=85',
+            caption: 'Escritório Sob Medida • Acabamento Executivo'
+          }
+        ]
+      }
+    ];
+
+    // Estado atual de cada card e dos modais
+    const cardSlideState = {};
+    let currentModalProject = null;
+    let currentModalSlideIndex = 0;
+
+    // Estado do Story Viewer (Mobile/Tablet App)
+    let activeStoryProjectIndex = 0;
+    let activeStorySlideIndex = 0;
+    let storyTimer = null;
+
+    /**
+     * Handler inteligente de fallback de imagem:
+     * Tenta carregar o arquivo da pasta raiz (ex: painel1.jpg).
+     * Se ainda não existir na pasta, exibe a imagem arquitetônica de apoio
+     * e marca sutilmente o nome do arquivo esperado para facilitar sua organização.
+     */
+    function handleImageFallback(imgElement, expectedFilename) {
+      if (imgElement.dataset.fallbackApplied === 'true') return;
+      imgElement.dataset.fallbackApplied = 'true';
+      const fallbackUrl = imgElement.dataset.fallback;
+      if (fallbackUrl) {
+        imgElement.src = fallbackUrl;
+      }
+      const badge = imgElement.parentElement?.querySelector('.root-file-hint');
+      if (badge) {
+        badge.textContent = `Arquivo raiz: ${expectedFilename}`;
+        badge.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Renderiza a barra de Stories estilo App Mobile/Tablet no topo
+     */
+    function renderMobileStoriesBar() {
+      const bar = document.getElementById('mobile-stories-bar');
+      if (!bar) return;
+
+      bar.innerHTML = PROJECTS_DATA.map((proj, idx) => `
+        <button onclick="openStoryViewer(${idx})" class="flex flex-col items-center gap-1.5 shrink-0 group focus:outline-none">
+          <div class="w-15 h-15 rounded-full story-ring p-[2.5px] group-active:scale-95 transition-transform">
+            <div class="w-14 h-14 rounded-full overflow-hidden bg-obsidian-950 border-2 border-obsidian-950">
+              <img src="${proj.images[0].src}"
+                   data-fallback="${proj.images[0].fallback}"
+                   onerror="handleImageFallback(this, '${proj.images[0].src}')"
+                   alt="${proj.title}"
+                   class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <span class="text-[11px] font-medium text-stone-200 max-w-[70px] truncate">${proj.title.split(' ')[0]}</span>
+        </button>
+      `).join('');
+    }
+
+    /**
+     * Renderiza os Cards do Portfólio com slider interno para as 3 imagens da pasta raiz
+     */
+    function renderProjects(filter = 'todos') {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      const filtered = filter === 'todos'
+        ? PROJECTS_DATA
+        : PROJECTS_DATA.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(proj => {
+        if (cardSlideState[proj.id] === undefined) {
+          cardSlideState[proj.id] = 0;
+        }
+        const activeIdx = cardSlideState[proj.id];
+        const currentImg = proj.images[activeIdx];
+
+        return `
+          <article class="bg-obsidian-850 border border-gold-subtle rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-gold-primary/60 transition-all duration-300 shadow-lg">
+            <!-- Container da Imagem com Controles de Slide (3 fotos por projeto) -->
+            <div class="relative aspect-[4/3.3] overflow-hidden bg-obsidian-950">
+              <img id="card-img-${proj.id}"
+                   src="${currentImg.src}"
+                   data-fallback="${currentImg.fallback}"
+                   onerror="handleImageFallback(this, '${currentImg.src}')"
+                   onclick="openProjectModal('${proj.id}', ${activeIdx})"
+                   alt="${proj.title}"
+                   class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-700" />
+
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-black/30 pointer-events-none"></div>
+
+              <!-- Badge Categoria & Contador de Fotos -->
+              <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between pointer-events-none">
+                <span class="px-3 py-1 rounded-full glass-dark border border-gold-subtle text-[11px] font-semibold text-gold-champagne">
+                  ${proj.categoryLabel}
+                </span>
+                <span id="card-counter-${proj.id}" class="px-2.5 py-1 rounded-full glass-dark text-[11px] font-medium text-white">
+                  ${activeIdx + 1}/${proj.images.length}
+                </span>
+              </div>
+
+              <!-- Dica discreta caso esteja usando fallback antes de subir a foto na raiz -->
+              <span class="root-file-hint hidden absolute bottom-12 left-3.5 px-2 py-0.5 rounded bg-black/75 text-[10px] text-gold-champagne/90 border border-gold-primary/30 pointer-events-none"></span>
+
+              <!-- Setas de Navegação entre as 3 imagens -->
+              <button onclick="stepCardImage('${proj.id}', -1)"
+                      class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-gold-primary active:scale-90 transition-all"
+                      aria-label="Foto anterior de ${proj.title}">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button onclick="stepCardImage('${proj.id}', 1)"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-gold-primary active:scale-90 transition-all"
+                      aria-label="Próxima foto de ${proj.title}">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+
+              <!-- Dots indicadores das 3+ fotos -->
+              <div class="absolute bottom-3.5 inset-x-0 flex items-center justify-center gap-1.5" id="card-dots-${proj.id}">
+                ${proj.images.map((_, i) => `
+                  <button onclick="setCardImage('${proj.id}', ${i})"
+                          class="h-1.5 rounded-full transition-all ${i === activeIdx ? 'w-6 bg-gold-primary' : 'w-1.5 bg-white/50 hover:bg-white'}"
+                          aria-label="Ver foto ${i + 1}"></button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Conteúdo Editorial do Card -->
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-white mb-2 group-hover:text-gold-champagne transition-colors">
+                  ${proj.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed mb-5">
+                  ${proj.description}
+                </p>
+              </div>
+
+              <!-- Ações do Card: Ampliar Galeria ou Ver no Instagram -->
+              <div class="flex items-center gap-2.5 pt-4 border-t border-white/10">
+                <button onclick="openProjectModal('${proj.id}', cardSlideState['${proj.id}'])"
+                        class="flex-1 py-2.5 px-3.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 border border-gold-subtle text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition-colors">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-gold-primary"></i>
+                  <span>Ver 3 Fotos</span>
+                </button>
+
+                <a href="${proj.instagramUrl}" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 py-2.5 px-3.5 rounded-xl bg-gold-metallic text-obsidian-950 text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-95 transition-opacity">
+                  <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                  <span>Ver Post</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    /**
+     * Troca a imagem dentro do card (entre as 3 imagens da pasta raiz)
+     */
+    function setCardImage(projectId, newIndex) {
+      const proj = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!proj) return;
+
+      const total = proj.images.length;
+      const validIndex = ((newIndex % total) + total) % total;
+      cardSlideState[projectId] = validIndex;
+
+      const imgObj = proj.images[validIndex];
+      const imgEl = document.getElementById(`card-img-${projectId}`);
+      const counterEl = document.getElementById(`card-counter-${projectId}`);
+      const dotsEl = document.getElementById(`card-dots-${projectId}`);
+
+      if (imgEl) {
+        imgEl.dataset.fallbackApplied = 'false';
+        imgEl.dataset.fallback = imgObj.fallback;
+        const hint = imgEl.parentElement?.querySelector('.root-file-hint');
+        if (hint) hint.classList.add('hidden');
+        imgEl.src = imgObj.src;
+      }
+
+      if (counterEl) {
+        counterEl.textContent = `${validIndex + 1}/${total}`;
+      }
+
+      if (dotsEl) {
+        dotsEl.innerHTML = proj.images.map((_, i) => `
+          <button onclick="setCardImage('${proj.id}', ${i})"
+                  class="h-1.5 rounded-full transition-all ${i === validIndex ? 'w-6 bg-gold-primary' : 'w-1.5 bg-white/50 hover:bg-white'}"
+                  aria-label="Ver foto ${i + 1}"></button>
+        `).join('');
+      }
+    }
+
+    function stepCardImage(projectId, delta) {
+      const current = cardSlideState[projectId] || 0;
+      setCardImage(projectId, current + delta);
+    }
+
+    /**
+     * Filtro de categorias
+     */
+    function filterProjects(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isMatch = btn.dataset.filter === category;
+        if (isMatch) {
+          btn.className = 'filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-gold-metallic text-obsidian-950 transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-obsidian-800 text-stone-300 border border-white/10 hover:border-gold-subtle transition-all';
+        }
+      });
+      renderProjects(category);
+    }
+
+    /**
+     * MODAL / LIGHTBOX DE PROJETO (Bottom Sheet no Mobile / Lightbox no Desktop)
+     */
+    function openProjectModal(projectId, slideIndex = 0) {
+      const proj = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!proj) return;
+
+      currentModalProject = proj;
+      currentModalSlideIndex = slideIndex;
+
+      document.getElementById('modal-category-badge').textContent = proj.categoryLabel;
+      document.getElementById('modal-title').textContent = proj.title;
+      document.getElementById('modal-description').textContent = proj.description;
+      document.getElementById('modal-ig-btn').href = proj.instagramUrl;
+
+      updateModalSlide();
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function updateModalSlide() {
+      if (!currentModalProject) return;
+      const total = currentModalProject.images.length;
+      currentModalSlideIndex = ((currentModalSlideIndex % total) + total) % total;
+
+      const currentImg = currentModalProject.images[currentModalSlideIndex];
+      const mainImgEl = document.getElementById('modal-main-image');
+      mainImgEl.dataset.fallbackApplied = 'false';
+      mainImgEl.dataset.fallback = currentImg.fallback;
+      mainImgEl.src = currentImg.src;
+
+      document.getElementById('modal-file-indicator').textContent =
+        `Foto ${currentModalSlideIndex + 1} de ${total} • ${currentImg.src}`;
+
+      const thumbsEl = document.getElementById('modal-thumbnails');
+      thumbsEl.innerHTML = currentModalProject.images.map((img, i) => `
+        <button onclick="selectModalSlide(${i})"
+                class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${i === currentModalSlideIndex ? 'border-gold-primary scale-105' : 'border-transparent opacity-60 hover:opacity-100'}">
+          <img src="${img.src}" data-fallback="${img.fallback}" onerror="handleImageFallback(this, '${img.src}')" alt="Miniatura ${i + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
+
+    function changeModalSlide(delta) {
+      currentModalSlideIndex += delta;
+      updateModalSlide();
+    }
+
+    function selectModalSlide(index) {
+      currentModalSlideIndex = index;
+      updateModalSlide();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function requestQuoteForCurrentProject() {
+      const title = currentModalProject ? currentModalProject.title : 'Móveis Sob Medida';
+      closeProjectModal();
+      scrollToSection('orcamento');
+      showToast('Projeto selecionado!', `Personalize seu orçamento para: ${title}`);
+    }
+
+    /**
+     * STORY VIEWER INTERATIVO (Experiência Estilo App Mobile/Tablet)
+     */
+    function openStoryViewer(projectIndex) {
+      activeStoryProjectIndex = projectIndex;
+      activeStorySlideIndex = 0;
+
+      const modal = document.getElementById('story-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      renderStorySlide();
+    }
+
+    function renderStorySlide() {
+      clearTimeout(storyTimer);
+      const proj = PROJECTS_DATA[activeStoryProjectIndex];
+      if (!proj) {
+        closeStoryViewer();
+        return;
+      }
+
+      const slide = proj.images[activeStorySlideIndex];
+      document.getElementById('story-category-title').textContent = proj.title;
+      document.getElementById('story-file-badge').textContent = `${proj.categoryLabel} • ${activeStorySlideIndex + 1}/${proj.images.length}`;
+      document.getElementById('story-caption').textContent = slide.caption;
+      document.getElementById('story-ig-link').href = proj.instagramUrl;
+
+      const imgEl = document.getElementById('story-image');
+      imgEl.dataset.fallbackApplied = 'false';
+      imgEl.dataset.fallback = slide.fallback;
+      imgEl.src = slide.src;
+
+      // Renderiza barras de progresso
+      const barsContainer = document.getElementById('story-progress-bars');
+      barsContainer.innerHTML = proj.images.map((_, idx) => `
+        <div class="h-1 flex-1 rounded-full bg-white/25 overflow-hidden">
+          <div class="h-full bg-gold-primary transition-all duration-300 ${idx < activeStorySlideIndex ? 'w-full' : idx === activeStorySlideIndex ? 'w-full' : 'w-0'}"></div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+
+      // Avança automaticamente após 4.5s
+      storyTimer = setTimeout(() => {
+        nextStorySlide();
+      }, 4500);
+    }
+
+    function nextStorySlide() {
+      const proj = PROJECTS_DATA[activeStoryProjectIndex];
+      if (activeStorySlideIndex < proj.images.length - 1) {
+        activeStorySlideIndex++;
+        renderStorySlide();
+      } else if (activeStoryProjectIndex < PROJECTS_DATA.length - 1) {
+        activeStoryProjectIndex++;
+        activeStorySlideIndex = 0;
+        renderStorySlide();
+      } else {
+        closeStoryViewer();
+      }
+    }
+
+    function prevStorySlide() {
+      if (activeStorySlideIndex > 0) {
+        activeStorySlideIndex--;
+        renderStorySlide();
+      } else if (activeStoryProjectIndex > 0) {
+        activeStoryProjectIndex--;
+        activeStorySlideIndex = PROJECTS_DATA[activeStoryProjectIndex].images.length - 1;
+        renderStorySlide();
+      }
+    }
+
+    function closeStoryViewer() {
+      clearTimeout(storyTimer);
+      const modal = document.getElementById('story-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * SIMULADOR DE ORÇAMENTO -> COPIA E ABRE INSTAGRAM @essencial_moveis_
+     */
+    function handleQuoteSubmit(event) {
+      event.preventDefault();
+
+      const checked = Array.from(document.querySelectorAll('input[name="ambiente"]:checked'))
+        .map(el => el.value);
+      const ambientesTexto = checked.length > 0 ? checked.join(', ') : 'Móveis Sob Medida';
+
+      const name = document.getElementById('client-name').value.trim();
+      const city = document.getElementById('client-city').value.trim();
+
+      const message =
+        `Olá, Essencial Móveis! 🤝 Vim pelo site e gostaria de solicitar um orçamento.\n` +
+        `• Ambientes: ${ambientesTexto}\n` +
+        (name ? `• Nome: ${name}\n` : '') +
+        (city ? `• Local: ${city}\n` : '');
+
+      copyTextToClipboard(message);
+      showToast(
+        'Mensagem pronta e copiada!',
+        'Cole no Direct do Instagram @essencial_moveis_ que acabamos de abrir.'
+      );
+
+      setTimeout(() => {
+        window.open('https://www.instagram.com/essencial_moveis_/', '_blank', 'noopener,noreferrer');
+      }, 900);
+    }
+
+    /**
+     * Copiar endereço de Itajaí - SC
+     */
+    function copyAddress() {
+      const address = 'Essencial Móveis Sob Medida - Rua José Pereira Liberato, Nº 3149, Bairro São Judas, Itajaí - SC';
+      copyTextToClipboard(address);
+      showToast('Endereço copiado!', 'Rua José Pereira Liberato, 3149 - São Judas, Itajaí - SC');
+    }
+
+    /**
+     * Utilitário seguro de cópia para área de transferência
+     */
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Falha silenciosa se bloqueado
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * Exibe Toast elegante no topo
+     */
+    let toastTimeout = null;
+    function showToast(title, message) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-message').textContent = message;
+
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 4200);
+    }
+
+    /**
+     * Scroll suave e atualização da Bottom Bar do App
+     */
+    function scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+      document.querySelectorAll('.app-nav-item').forEach(btn => {
+        if (btn.dataset.target === sectionId) {
+          btn.classList.remove('text-stone-400');
+          btn.classList.add('text-gold-primary');
+        } else {
+          btn.classList.remove('text-gold-primary');
+          btn.classList.add('text-stone-400');
+        }
+      });
+    }
+
+    // Fechar modais com tecla ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeStoryViewer();
+      }
+    });
+
+    // Inicialização ao carregar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMobileStoriesBar();
+      renderProjects('todos');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
